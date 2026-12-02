@@ -1,46 +1,25 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ophis-fi/ophis/main/apps/frontend/apps/cowswap-frontend/public/ophis-logo-full.svg" alt="Ophis" width="240"/>
-</p>
+# <img src="https://raw.githubusercontent.com/ophis-fi/ophis/main/apps/frontend/apps/cowswap-frontend/public/ophis-lockup.svg" alt="Ophis" width="220">
 
-<h1 align="center">Ophis</h1>
+Ophis is a decentralized exchange aggregator for stablecoins, tokenized stocks and other onchain assets. Get a quote in the swap app and trade from your wallet, or integrate Ophis into your own app or agent.
 
-<p align="center">
-  <b>Intent-based DEX aggregation. MEV-protected, batch-settled swaps with natural-language trading.</b>
-</p>
+**[Open the swap app](https://swap.ophis.fi/)** · [Documentation](https://docs.ophis.fi/) · [Trade explorer](https://explorer.ophis.fi/) · [Service status](https://status.ophis.fi/)
 
-<p align="center">
-  <a href="https://ophis.fi"><b>App</b></a> ·
-  <a href="https://docs.ophis.fi"><b>Docs</b></a> ·
-  <a href="https://explorer.ophis.fi"><b>Explorer</b></a> ·
-  <a href="https://github.com/ophis-fi/ophis"><b>Source</b></a> ·
-  <a href="https://github.com/ophis-fi/ophis/blob/main/SECURITY.md"><b>Security</b></a>
-</p>
+## Trade on Ophis
 
----
+- **EVM swaps.** Sign a limit order and let solvers compete to fill it. Ophis operates the orderbooks on Optimism, Robinhood Chain and Arc and uses CoW Protocol on other supported networks. [Network coverage](https://docs.ophis.fi/networks-assets)
+- **Native Solana swaps.** Trade SOL and SPL tokens with a Solana wallet. The settlement program enforces the minimum you agreed to in the quote. [Solana guide](https://ophis.fi/swap/solana/)
+- **Cross-chain transfers.** Move assets between networks using the routes available for your token and amount. NEAR Intents also connects the app to networks including Bitcoin and Solana. [Bridge and funding guide](https://docs.ophis.fi/networks-assets#externally-funded-swaps-through-near-intents)
+- **Private swaps.** Trade from a RAILGUN shielded balance on Ethereum, Arbitrum One or BNB Chain. [Private wallet guide](https://docs.ophis.fi/privacy-pools)
 
-## What Ophis is
+Public batch auctions carry a base fee plus a capped share of any price improvement. Native Solana swaps, private swaps and bridges have their own pricing. [Fees by route](https://docs.ophis.fi/fees)
 
-A self-hosted [CoW Protocol](https://cow.fi) stack — orderbook, autopilot, driver, baseline solver — running under Ophis-controlled settlement contracts, fronted by a rebranded CoW Swap UI with a natural-language intent layer.
+## Build with Ophis
 
-Orders are **gasless**, **MEV-protected**, **batch-settled limit orders**. Users pay a fee only on **price improvement** (CIP-75 `priceImprovementBps`, capped by `maxVolumeBps`).
+| I want to… | Start here |
+| --- | --- |
+| Add swaps to an app | Embed the [swap widget](https://docs.ophis.fi/widget) or build wallet-signed EVM orders with the [TypeScript SDK](https://docs.ophis.fi/partners). |
+| Connect an agent | Use the [hosted MCP server](https://docs.ophis.fi/ai-agents#connect-your-mcp-client) to quote and prepare EVM orders for wallet signing. The [Intent API](https://docs.ophis.fi/intent-api) turns a plain-language request into swap parameters. |
+| Trade from a terminal | Run `npx @ophis/cli help` to explore quote, swap and bridge commands. [CLI guide](https://docs.ophis.fi/cli) |
+| Integrate as a desk or platform | Explore integration options and partner terms at [Ophis for Business](https://business.ophis.fi/). |
 
-## Where it runs
-
-| Chain | Chain ID | Status |
-|---|---|---|
-| Optimism | 10 | **Live** — settlement, solver, partner fee |
-| HyperEVM | 999 | Contracts deployed; stack paused |
-| MegaETH | 4326 | Contracts deployed; stack paused |
-
-Cross-chain destinations (Solana, Bitcoin) are surfaced via [NEAR Intents](https://near.org/intents).
-
-## For partners + agents
-
-- **SDK:** [`@ophis/sdk`](https://github.com/ophis-fi/ophis/tree/main/packages/sdk) — partner-fee config, supported-chain registry, agent-safety helpers.
-- **Intent API:** `POST https://ophis.fi/api/intent` — natural-language → order parameters (chain, sell/buy token, amount, slippage).
-- **Rebates:** [`rebates.ophis.fi`](https://rebates.ophis.fi) — volume-tier + fee-rebate lookup.
-
-## Security
-
-Anything that could affect user funds, solver budget, or partner-fee accrual goes through the disclosure channel in [`SECURITY.md`](https://github.com/ophis-fi/ophis/blob/main/SECURITY.md) — not public issues.
-
+The [Ophis monorepo](https://github.com/ophis-fi/ophis) contains the apps, solvers, contracts and SDK. Start with the [contributing guide](https://github.com/ophis-fi/ophis/blob/main/CONTRIBUTING.md) to work on the code. Report vulnerabilities privately through the [security policy](https://github.com/ophis-fi/ophis/blob/main/SECURITY.md#reporting-a-vulnerability).
